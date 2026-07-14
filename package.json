@@ -1,0 +1,32 @@
+{
+  "name": "pocketwise",
+  "version": "1.0.0",
+  "description": "PocketWise - Smart Expense Tracker (Mobile Web Computing project)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "seed": "node backend/config/seed.js"
+  },
+  "keywords": [
+    "expense-tracker",
+    "nodejs",
+    "express",
+    "mysql",
+    "bootstrap"
+  ],
+  "author": "Senior Full Stack Developer",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "chart.js": "^4.5.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.2.0",
+    "mysql2": "^3.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

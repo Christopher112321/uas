@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="/assets/js/theme-init.js"></script>
+  <title>Riwayat Transaksi - PocketWise</title>
+  <link rel="icon" href="data:," />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar d-none d-lg-flex">
+      <div class="brand"><i class="bi bi-wallet2"></i> PocketWise</div>
+      <ul class="nav-menu">
+        <li><a href="/dashboard" class="nav-link" data-path="/dashboard"><i class="bi bi-grid-1x2"></i> <span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="/transactions" class="nav-link" data-path="/transactions"><i class="bi bi-receipt"></i> <span data-i18n="nav_transactions">Transaksi</span></a></li>
+        <li><a href="/transactions/add" class="nav-link" data-path="/transactions/add"><i class="bi bi-plus-circle"></i> <span data-i18n="nav_add_transaction">Tambah Transaksi</span></a></li>
+        <li><a href="/profile" class="nav-link" data-path="/profile"><i class="bi bi-person-circle"></i> <span data-i18n="nav_profile">Profil</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar-circle" data-user-avatar>U</div>
+          <div class="flex-grow-1 overflow-hidden">
+            <div class="fw-semibold text-truncate" data-user-name>Loading...</div>
+            <div class="text-muted small text-truncate" data-user-email>-</div>
+          </div>
+        </div>
+        <button class="btn btn-outline-danger w-100 mt-2" data-action="logout">
+          <i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+      <div class="offcanvas-header">
+        <div class="brand mb-0"><i class="bi bi-wallet2"></i> PocketWise</div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <ul class="nav-menu">
+          <li><a href="/dashboard" class="nav-link" data-path="/dashboard"><i class="bi bi-grid-1x2"></i> <span data-i18n="nav_dashboard">Dashboard</span></a></li>
+          <li><a href="/transactions" class="nav-link" data-path="/transactions"><i class="bi bi-receipt"></i> <span data-i18n="nav_transactions">Transaksi</span></a></li>
+          <li><a href="/transactions/add" class="nav-link" data-path="/transactions/add"><i class="bi bi-plus-circle"></i> <span data-i18n="nav_add_transaction">Tambah Transaksi</span></a></li>
+          <li><a href="/profile" class="nav-link" data-path="/profile"><i class="bi bi-person-circle"></i> <span data-i18n="nav_profile">Profil</span></a></li>
+        </ul>
+        <div class="sidebar-footer mt-auto">
+          <div class="sidebar-user">
+            <div class="avatar-circle" data-user-avatar>U</div>
+            <div class="flex-grow-1 overflow-hidden">
+              <div class="fw-semibold text-truncate" data-user-name>Loading...</div>
+              <div class="text-muted small text-truncate" data-user-email>-</div>
+            </div>
+          </div>
+          <button class="btn btn-outline-danger w-100 mt-2" data-action="logout">
+            <i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <div>
+            <h1 class="page-title" data-i18n="tx_title">Riwayat Transaksi</h1>
+            <p class="page-subtitle" data-i18n="tx_subtitle">Cari, filter, dan export data transaksi</p>
+          </div>
+        </div>
+        <a href="/transactions/add" class="btn btn-accent d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-plus-lg"></i> <span data-i18n="tx_add_btn">Tambah</span>
+        </a>
+      </div>
+
+      <div class="content-area" id="main-content" tabindex="-1">
+
+        <!-- Filters -->
+        <div class="pw-card mb-3 filter-card">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-lg-3">
+              <label class="form-label small fw-semibold" data-i18n="nav_transactions">Cari</label>
+              <div class="input-icon-group">
+                <i class="bi bi-search"></i>
+                <input type="text" id="searchInput" class="form-control" placeholder="Cari deskripsi..." data-i18n-placeholder="tx_search_placeholder">
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label class="form-label small fw-semibold" data-i18n="form_type_label">Jenis</label>
+              <select id="filterType" class="form-select">
+                <option value="" data-i18n="tx_filter_all_types">Semua Jenis</option>
+                <option value="income" data-i18n="tx_filter_income">Pemasukan</option>
+                <option value="expense" data-i18n="tx_filter_expense">Pengeluaran</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <label class="form-label small fw-semibold" data-i18n="form_category_label">Kategori</label>
+              <select id="filterCategory" class="form-select">
+                <option value="" data-i18n="tx_filter_all_categories">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label class="form-label small fw-semibold" data-i18n="tx_filter_date_from">Dari Tanggal</label>
+              <input type="date" id="filterDateFrom" class="form-control filter-date-input">
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label class="form-label small fw-semibold" data-i18n="tx_filter_date_to">Sampai Tanggal</label>
+              <input type="date" id="filterDateTo" class="form-control filter-date-input">
+            </div>
+          </div>
+          <div class="mt-2 text-end">
+            <button id="resetFiltersBtn" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="tx_filter_reset">Reset Filter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="pw-card">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <h5 class="mb-0" data-i18n="nav_transactions">Daftar Transaksi</h5>
+            <div class="export-actions d-flex gap-2">
+              <button type="button" id="exportExcelBtn" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-file-earmark-excel me-1"></i> <span data-i18n="tx_export_csv">Export Excel</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table-pw">
+              <thead>
+                <tr>
+                  <th data-i18n="tx_col_date">Tanggal</th>
+                  <th data-i18n="tx_col_category">Kategori</th>
+                  <th data-i18n="form_type_label">Jenis</th>
+                  <th data-i18n="tx_col_amount">Nominal</th>
+                  <th data-i18n="form_desc_label">Deskripsi</th>
+                  <th data-i18n="tx_col_actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
+            <div class="text-muted small" id="paginationInfo"></div>
+            <div class="pagination-pw" id="paginationContainer"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.14.5/sweetalert2.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/currency.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/avatar.js"></script>
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/sidebar.js"></script>
+  <script src="/assets/js/export.js"></script>
+  <script src="/assets/js/transactions.js"></script>
+</body>
+</html>
